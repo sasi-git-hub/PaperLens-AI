@@ -1,0 +1,16 @@
+streamlit>=1.40
+plotly
+pandas
+numpy
+scikit-learn
+pymupdf
+pdfplumber
+pillow
+pytesseract            # optional OCR; also needs the Tesseract binary (brew install tesseract)
+sentence-transformers  # embeddings, cross-encoder reranker, NLI verifier
+transformers           # local flan-t5 generator
+faiss-cpu              # optional: numpy fallback is used if unavailable
+anthropic              # optional: Claude provider
+requests
+python-dotenv
+pytest

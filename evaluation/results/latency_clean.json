@@ -1,0 +1,1116 @@
+{
+  "meta": {
+    "created": "2026-10-30T22:41:16",
+    "k": 5,
+    "n_questions": 10,
+    "n_answerable": 10,
+    "excluded_invalid_entries": [],
+    "only_verified": true,
+    "provider": "local",
+    "embedding": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "backend": "sentence-transformers",
+      "dim": 384,
+      "error": ""
+    },
+    "reranker": {
+      "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "backend": "cross-encoder",
+      "error": ""
+    },
+    "verifier": {
+      "method": "NLI cross-encoder + number/entity checks",
+      "model": "cross-encoder/nli-deberta-v3-small",
+      "error": ""
+    },
+    "python": "3.14.6",
+    "platform": "macOS-26.3-arm64-arm-64bit-Mach-O",
+    "indexing": {
+      "bm25_s": 0.024,
+      "embedding_s": 2.125,
+      "n_chunks": 350,
+      "chunks_per_s": 164.7,
+      "parse_and_chunk_s": 22.1,
+      "initial_embed_and_index_s": 0.03
+    },
+    "thresholds": {
+      "support": 0.6,
+      "partial": 0.35,
+      "max_retries": 2,
+      "min_query_coverage": 0.25
+    }
+  },
+  "experiments": {
+    "A": {
+      "name": "Dense vector-only RAG",
+      "config": {
+        "mode": "dense",
+        "rerank": false,
+        "verify": false
+      },
+      "retrieval": {
+        "precision@k": 0.06,
+        "recall@k": 0.25,
+        "mrr": 0.25,
+        "ndcg@k": 0.2244,
+        "hit@k": 0.3
+      },
+      "answer": {
+        "correctness_keyword_recall": 0.25,
+        "correct_full_match": 0.1,
+        "faithfulness": 0.8667,
+        "context_relevance": 0.2,
+        "citation_accuracy": 0.2,
+        "unsupported_claim_rate": 0.125,
+        "hallucination_rate_answers": 0.2,
+        "strict_ungrounded_claim_rate": 0.04,
+        "draft_faithfulness_before_correction": null,
+        "abstain_rate_on_answerable": 0.0,
+        "abstain_rate_on_unanswerable": null
+      },
+      "performance": {
+        "retrieval_ms_mean": 15.8477,
+        "total_ms_mean": 4376.3916,
+        "total_ms_p95": 6024.8,
+        "peak_rss_mb": 1642.6
+      },
+      "n_claims": 16
+    },
+    "B": {
+      "name": "BM25-only RAG",
+      "config": {
+        "mode": "bm25",
+        "rerank": false,
+        "verify": false
+      },
+      "retrieval": {
+        "precision@k": 0.18,
+        "recall@k": 0.8,
+        "mrr": 0.4283,
+        "ndcg@k": 0.521,
+        "hit@k": 0.8
+      },
+      "answer": {
+        "correctness_keyword_recall": 0.75,
+        "correct_full_match": 0.6,
+        "faithfulness": 0.95,
+        "context_relevance": 0.28,
+        "citation_accuracy": 0.1818,
+        "unsupported_claim_rate": 0.0625,
+        "hallucination_rate_answers": 0.1,
+        "strict_ungrounded_claim_rate": 0.05,
+        "draft_faithfulness_before_correction": null,
+        "abstain_rate_on_answerable": 0.0,
+        "abstain_rate_on_unanswerable": null
+      },
+      "performance": {
+        "retrieval_ms_mean": 0.9502,
+        "total_ms_mean": 5785.5534,
+        "total_ms_p95": 10057.8,
+        "peak_rss_mb": 1642.6
+      },
+      "n_claims": 16
+    },
+    "C": {
+      "name": "Hybrid BM25 + dense (RRF)",
+      "config": {
+        "mode": "hybrid",
+        "rerank": false,
+        "verify": false
+      },
+      "retrieval": {
+        "precision@k": 0.16,
+        "recall@k": 0.7,
+        "mrr": 0.3833,
+        "ndcg@k": 0.4508,
+        "hit@k": 0.7
+      },
+      "answer": {
+        "correctness_keyword_recall": 0.8,
+        "correct_full_match": 0.7,
+        "faithfulness": 0.8917,
+        "context_relevance": 0.3,
+        "citation_accuracy": 0.1818,
+        "unsupported_claim_rate": 0.1304,
+        "hallucination_rate_answers": 0.3,
+        "strict_ungrounded_claim_rate": 0.0,
+        "draft_faithfulness_before_correction": null,
+        "abstain_rate_on_answerable": 0.0,
+        "abstain_rate_on_unanswerable": null
+      },
+      "performance": {
+        "retrieval_ms_mean": 9.4181,
+        "total_ms_mean": 5420.273,
+        "total_ms_p95": 8733.8,
+        "peak_rss_mb": 1642.6
+      },
+      "n_claims": 23
+    },
+    "D": {
+      "name": "Hybrid + cross-encoder rerank",
+      "config": {
+        "mode": "hybrid",
+        "rerank": true,
+        "verify": false
+      },
+      "retrieval": {
+        "precision@k": 0.16,
+        "recall@k": 0.7,
+        "mrr": 0.4583,
+        "ndcg@k": 0.5193,
+        "hit@k": 0.7
+      },
+      "answer": {
+        "correctness_keyword_recall": 0.7,
+        "correct_full_match": 0.6,
+        "faithfulness": 0.95,
+        "context_relevance": 0.35,
+        "citation_accuracy": 0.3,
+        "unsupported_claim_rate": 0.0714,
+        "hallucination_rate_answers": 0.1,
+        "strict_ungrounded_claim_rate": 0.0,
+        "draft_faithfulness_before_correction": null,
+        "abstain_rate_on_answerable": 0.0,
+        "abstain_rate_on_unanswerable": null
+      },
+      "performance": {
+        "retrieval_ms_mean": 103.5978,
+        "total_ms_mean": 5311.412,
+        "total_ms_p95": 8008.9,
+        "peak_rss_mb": 1642.6
+      },
+      "n_claims": 14
+    },
+    "E": {
+      "name": "Proposed: hybrid + rerank + verification + hallucination-aware generation",
+      "config": {
+        "mode": "hybrid",
+        "rerank": true,
+        "verify": true
+      },
+      "retrieval": {
+        "precision@k": 0.16,
+        "recall@k": 0.7,
+        "mrr": 0.4583,
+        "ndcg@k": 0.5193,
+        "hit@k": 0.7
+      },
+      "answer": {
+        "correctness_keyword_recall": 0.55,
+        "correct_full_match": 0.5,
+        "faithfulness": 1.0,
+        "context_relevance": 0.35,
+        "citation_accuracy": 0.4615,
+        "unsupported_claim_rate": 0.0,
+        "hallucination_rate_answers": 0.0,
+        "strict_ungrounded_claim_rate": 0.0,
+        "draft_faithfulness_before_correction": 1.0,
+        "abstain_rate_on_answerable": 0.2,
+        "abstain_rate_on_unanswerable": null
+      },
+      "performance": {
+        "retrieval_ms_mean": 133.9893,
+        "total_ms_mean": 7050.7751,
+        "total_ms_p95": 11336.2,
+        "peak_rss_mb": 1642.6
+      },
+      "n_claims": 10
+    }
+  },
+  "per_question": [
+    {
+      "exp": "A",
+      "id": "q01-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- On the WMT 2014 English-to-German translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 0.0,
+      "n_claims": 1,
+      "n_unsupported": 1
+    },
+    {
+      "exp": "A",
+      "id": "q02-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- The Transformer uses multi-head attention in three different ways. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q03-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- Multi-Head Attention consists of several attention layers running in parallel. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q04-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We trained our models on one machine with 8 NVIDIA P100 GPUs. [1]\n- For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. [1]\n- We trained the base models for a total of 100,000 steps or 12 hours. [1]\n- For the big models,(described on the bottom line of table 3), step time was 1.0 seconds. [1]\n- The big models were trained for 300,000 steps (3.5 days). [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 5,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q05-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- ls = 0.1. [1]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q06-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- The authors plan to omit an exhaustive background description of the model architecture and refer readers to Vaswani et al. (2017) as well as excellent guides such as “The Annotated Transformer.” [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q07-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT-base and BERTLARGE contain 340M parameters. [1]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q08-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- The code and pre-trained models are available at https://github.com/ google-research/bert. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q09-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT uses a mixed strategy for masking the target tokens when pre-training with the masked language model (MLM) objective. [1]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "A",
+      "id": "q10-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- 8.6% absolute accuracy improvement. [1]\n- On the official GLUE leaderboard10, BERTLARGE obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing. [1]\n- We observe a +5.1 F1 improvement over the previous best system. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 0.6666666666666666,
+      "n_claims": 3,
+      "n_unsupported": 1
+    },
+    {
+      "exp": "B",
+      "id": "q01-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- 28.4 BLEU on the WMT 2014 English-to-German translation task. [1]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q02-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We used the Adam optimizer with 1 = 0.9, 2 = 0.98 and = 109. [1]\n- We varied the learning rate over the course of training, according to the formula: lrate = d0.5 model min(step_num0.5, step_num warmup_steps1.5) [1]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 0.5,
+      "n_claims": 2,
+      "n_unsupported": 1
+    },
+    {
+      "exp": "B",
+      "id": "q03-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We employ h = 8 parallel attention layers, or heads. [1]\n- For each of these we use parameter matrices W, Q, KW, K, V, W V, i Rdmodeldv and W O. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q04-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- Training took 3.5 days on 8 P100 GPUs. [1]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q05-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- ls = 0.1. [1]",
+      "rels": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q06-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- To improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size r in the input sequence centered around the respective output position. [1]\n- This would increase the maximum path length to O(n/r). [1]\n- We plan to investigate this approach further in future work. [1]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 3,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q07-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q08-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT is pre-trained on unlabeled data over different pre-training tasks. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q09-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We mask 15% of all WordPiece tokens in each sequence at random. [1]",
+      "rels": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "B",
+      "id": "q10-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- On the official GLUE leaderboard10, BERT obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing. [1]\n- We find that BERTLARGE significantly outperforms BERTBASE across all tasks, especially those with very little training data. [1]\n- The probability System MNLI-(m/mm) QQP QNLI SST-2 CoLA STS-B MRPC RTE Average 392k 363k 108k 67k 8.5k 5.7k 3.5k 2.5k - Pre-OpenAI SOTA 80.6/80.1 66.1 82.3 93.2 35.0 81.0 81.0 [2]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 3,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "C",
+      "id": "q01-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- 28.4 BLEU on the WMT 2014 English-to-German translation task. [1]",
+      "rels": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "C",
+      "id": "q02-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We used the Adam optimizer with 1 = 0.9, 2 = 0.98 and = 109. [1]\n- We varied the learning rate over the course of training, according to the formula: lrate = d0.5 model min(step_num0.5, step_num warmup_steps1.5) [1]",
+      "rels": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 0.5,
+      "n_claims": 2,
+      "n_unsupported": 1
+    },
+    {
+      "exp": "C",
+      "id": "q03-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We employ h = 8 parallel attention layers, or heads. [1]\n- For each of these we use Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. [2]\n- We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. [1]\n- The heads clearly learned to perform different tasks. [1]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 0.75,
+      "n_claims": 4,
+      "n_unsupported": 1
+    },
+    {
+      "exp": "C",
+      "id": "q04-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- Training took 3.5 days on 8 P100 GPUs. [1]",
+      "rels": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "C",
+      "id": "q05-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- ls = 0.1. [1]",
+      "rels": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "C",
+      "id": "q06-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We are excited about the future of attention-based models and plan to apply them to other tasks. [1]\n- We plan to extend the Transformer to problems involving input and output modalities other. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "C",
+      "id": "q07-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT-base query and document encoder of DPR, with 110M parameters each. [1]\n- BERTLARGE contains 340M parameters. [1]",
+      "rels": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "C",
+      "id": "q08-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M words). [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "C",
+      "id": "q09-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We mask 15% of all WordPiece tokens in each sequence at random. [1]\n- The training data generator chooses 15% of the token positions at random for prediction. [1]\n- Then, Ti will be used to predict the original vocabulary id of the masked token. [1]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 0.6666666666666666,
+      "n_claims": 3,
+      "n_unsupported": 1
+    },
+    {
+      "exp": "C",
+      "id": "q10-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing. [1]\n- We find that BERTLARGE significantly outperforms BERTBASE across all tasks, especially those with very little training data. [1]\n- The number below each task denotes the number of training examples. [1]\n- The “Average” column is slightly different than the official GLUE score, since we exclude the problematic WNLI set. [1]\n- We treat questions that do not have an answer as having an answer span with start and end at the [CLS] token. [1]\n- We compute a standard classification loss with C and W, i.e., log(softmax(CW T )). [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 6,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q01-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- 28.4 BLEU on the WMT 2014 English-to-German translation task. [1]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q02-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We used the Adam optimizer with 1 = 0.9, 2 = 0.98 and = 109. [1]\n- We varied the learning rate over the course of training, according to the formula: lrate = d0.5 model min(step_num0.5, step_num warmup_steps1.5) [1]",
+      "rels": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 0.5,
+      "n_claims": 2,
+      "n_unsupported": 1
+    },
+    {
+      "exp": "D",
+      "id": "q03-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. [1]\n- With a single attention head, averaging inhibits this. [1]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q04-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- Training took 3.5 days on 8 P100 GPUs. [1]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q05-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- ls = 0.1. [1]",
+      "rels": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q06-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We are excited about the future of attention-based models and plan to apply them to other tasks. [1]\n- We plan to extend the Transformer to problems involving input and output modalities other. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q07-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT-base and BERTLARGE contain 340M parameters. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q08-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M words). [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q09-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- In order to train a deep bidirectional representation, we simply mask some percentage of the input tokens at random, and then predict those masked tokens. [1]\n- In all of our experiments, we mask 15% of all WordPiece tokens in each sequence at random. [1]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "D",
+      "id": "q10-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- On the official GLUE leaderboard10, BERTLARGE obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q01-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- 28.4 BLEU on the WMT 2014 English-to-German translation task. [1][2]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q02-attention",
+      "answerable": true,
+      "abstained": true,
+      "answer": "The uploaded papers do not contain enough evidence to answer this question reliably, so I will not guess.",
+      "rels": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "kw_recall": 0.0
+    },
+    {
+      "exp": "E",
+      "id": "q03-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. [1]\n- With a single attention head, averaging inhibits this. [2][3]",
+      "rels": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q04-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- Training took 3.5 days on 8 P100 GPUs. [1][2]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q05-attention",
+      "answerable": true,
+      "abstained": true,
+      "answer": "The uploaded papers do not contain enough evidence to answer this question reliably, so I will not guess.",
+      "rels": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0
+    },
+    {
+      "exp": "E",
+      "id": "q06-attention",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- We are excited about the future of attention-based models and plan to apply them to other tasks. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 0.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q07-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT-base and BERTLARGE contain 340M parameters. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "kw_recall": 0.5,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q08-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M words). [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q09-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- In order to train a deep bidirectional representation, we simply mask some percentage of the input tokens at random, and then predict those masked tokens. [1]\n- In all of our experiments, we mask 15% of all WordPiece tokens in each sequence at random. [2]",
+      "rels": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 2,
+      "n_unsupported": 0
+    },
+    {
+      "exp": "E",
+      "id": "q10-bert",
+      "answerable": true,
+      "abstained": false,
+      "answer": "**Stated in the papers**\n- On the official GLUE leaderboard10, BERTLARGE obtains a score of 80.5, compared to OpenAI GPT, which obtains 72.8 as of the date of writing. [1]",
+      "rels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kw_recall": 1.0,
+      "faith": 1.0,
+      "n_claims": 1,
+      "n_unsupported": 0
+    }
+  ]
+}

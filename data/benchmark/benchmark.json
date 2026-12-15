@@ -1,0 +1,420 @@
+[
+  {
+    "id": "q01-attention",
+    "paper": "attention",
+    "question": "What BLEU score does the Transformer achieve on the WMT 2014 English-to-German translation task?",
+    "reference_answer": "The Transformer achieves 28.4 BLEU on WMT 2014 English-to-German.",
+    "answer_keywords": [
+      "28.4"
+    ],
+    "evidence_phrases": [
+      "28.4 BLEU"
+    ],
+    "evidence_pages": [
+      1
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q02-attention",
+    "paper": "attention",
+    "question": "Which optimizer was used to train the Transformer?",
+    "reference_answer": "The Adam optimizer with beta1=0.9, beta2=0.98.",
+    "answer_keywords": [
+      "Adam",
+      "0.98"
+    ],
+    "evidence_phrases": [
+      "We used the Adam optimizer"
+    ],
+    "evidence_pages": [
+      7
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q03-attention",
+    "paper": "attention",
+    "question": "How many parallel attention heads does the base Transformer use?",
+    "reference_answer": "h = 8 parallel attention layers (heads), each with dk = dv = 64.",
+    "answer_keywords": [
+      "8",
+      "64"
+    ],
+    "evidence_phrases": [
+      "we employ h = 8 parallel attention layers"
+    ],
+    "evidence_pages": [
+      5
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q04-attention",
+    "paper": "attention",
+    "question": "How long did training the big Transformer take and on what hardware?",
+    "reference_answer": "3.5 days on 8 P100 GPUs.",
+    "answer_keywords": [
+      "3.5 days",
+      "8 P100"
+    ],
+    "evidence_phrases": [
+      "Training took 3.5 days on 8 P100 GPUs"
+    ],
+    "evidence_pages": [
+      8
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q05-attention",
+    "paper": "attention",
+    "question": "What label smoothing value was used when training the Transformer?",
+    "reference_answer": "Label smoothing of value 0.1.",
+    "answer_keywords": [
+      "label smoothing",
+      "0.1"
+    ],
+    "evidence_phrases": [
+      "we employed label smoothing of value"
+    ],
+    "evidence_pages": [
+      8
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q06-attention",
+    "paper": "attention",
+    "question": "What future work do the Transformer authors plan regarding restricted self-attention?",
+    "reference_answer": "They plan to investigate restricting self-attention to a neighborhood of size r in future work.",
+    "answer_keywords": [
+      "future work"
+    ],
+    "evidence_phrases": [
+      "We plan to investigate this approach further in future work"
+    ],
+    "evidence_pages": [
+      7
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q07-bert",
+    "paper": "bert",
+    "question": "What are the parameter counts of BERT-base and BERT-large?",
+    "reference_answer": "BERT-base has 110M parameters and BERT-large 340M.",
+    "answer_keywords": [
+      "110M",
+      "340M"
+    ],
+    "evidence_phrases": [
+      "BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M)"
+    ],
+    "evidence_pages": [
+      3
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q08-bert",
+    "paper": "bert",
+    "question": "Which corpora is BERT pre-trained on?",
+    "reference_answer": "BooksCorpus (800M words) and English Wikipedia (2,500M words).",
+    "answer_keywords": [
+      "BooksCorpus",
+      "Wikipedia"
+    ],
+    "evidence_phrases": [
+      "we use the BooksCorpus (800M words)"
+    ],
+    "evidence_pages": [
+      5
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q09-bert",
+    "paper": "bert",
+    "question": "What percentage of tokens does BERT mask in its masked language model objective?",
+    "reference_answer": "15% of all WordPiece tokens.",
+    "answer_keywords": [
+      "15%"
+    ],
+    "evidence_phrases": [
+      "we mask 15% of all WordPiece"
+    ],
+    "evidence_pages": [
+      4
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q10-bert",
+    "paper": "bert",
+    "question": "What GLUE score does BERT reach?",
+    "reference_answer": "80.5%.",
+    "answer_keywords": [
+      "80.5"
+    ],
+    "evidence_phrases": [
+      "pushing the GLUE score to 80.5%"
+    ],
+    "evidence_pages": [
+      1
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q11-bert",
+    "paper": "bert",
+    "question": "What major limitation of standard language models do the BERT authors identify?",
+    "reference_answer": "Standard language models are unidirectional, limiting architecture choices.",
+    "answer_keywords": [
+      "unidirectional"
+    ],
+    "evidence_phrases": [
+      "standard language models are unidirectional"
+    ],
+    "evidence_pages": [
+      1
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q12-rag",
+    "paper": "rag",
+    "question": "What are the two formulations of RAG and how do they differ?",
+    "reference_answer": "RAG-Sequence uses the same document for every target token; RAG-Token can use a different document per token.",
+    "answer_keywords": [
+      "RAG-Sequence",
+      "RAG-Token"
+    ],
+    "evidence_phrases": [
+      "RAG-Sequence, the model uses the same document"
+    ],
+    "evidence_pages": [
+      3
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q13-rag",
+    "paper": "rag",
+    "question": "How large is the document index used by RAG?",
+    "reference_answer": "About 21M documents (100-word chunks of Wikipedia), indexed with FAISS.",
+    "answer_keywords": [
+      "21M",
+      "FAISS"
+    ],
+    "evidence_phrases": [
+      "to make a total of 21M documents"
+    ],
+    "evidence_pages": [
+      4
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q14-rag",
+    "paper": "rag",
+    "question": "Which seq2seq generator does RAG use?",
+    "reference_answer": "BART.",
+    "answer_keywords": [
+      "BART"
+    ],
+    "evidence_phrases": [
+      "the seq2seq model (BART"
+    ],
+    "evidence_pages": [
+      2
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q15-rag",
+    "paper": "rag",
+    "question": "On which open-domain QA benchmarks does RAG achieve state-of-the-art results?",
+    "reference_answer": "Natural Questions, WebQuestions and CuratedTrec.",
+    "answer_keywords": [
+      "Natural Questions",
+      "WebQuestions",
+      "CuratedTrec"
+    ],
+    "evidence_phrases": [
+      "state-of-the-art results on open Natural Questions"
+    ],
+    "evidence_pages": [
+      2
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q16-rag",
+    "paper": "rag",
+    "question": "What problem of pre-trained language models motivates retrieval-augmented generation?",
+    "reference_answer": "They cannot easily update knowledge and may produce hallucinations.",
+    "answer_keywords": [
+      "hallucinations"
+    ],
+    "evidence_phrases": [
+      "may produce “hallucinations”"
+    ],
+    "evidence_pages": [
+      1
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q17-dpr",
+    "paper": "dpr",
+    "question": "How much does DPR improve over BM25 in top-20 passage retrieval accuracy?",
+    "reference_answer": "By 9%-19% absolute.",
+    "answer_keywords": [
+      "9%",
+      "19%"
+    ],
+    "evidence_phrases": [
+      "by 9%-19% absolute in terms of top-20 passage retrieval accuracy"
+    ],
+    "evidence_pages": [
+      1
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q18-dpr",
+    "paper": "dpr",
+    "question": "What batch size and negative passages does DPR use in training?",
+    "reference_answer": "Batch size 128 with in-batch negatives and one additional BM25 negative passage per question.",
+    "answer_keywords": [
+      "128",
+      "BM25 negative"
+    ],
+    "evidence_phrases": [
+      "batch size of 128 and one additional BM25 negative passage"
+    ],
+    "evidence_pages": [
+      5
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "q19-dpr",
+    "paper": "dpr",
+    "question": "What negative-sampling trick does DPR use to train efficiently?",
+    "reference_answer": "In-batch negatives.",
+    "answer_keywords": [
+      "in-batch negative"
+    ],
+    "evidence_phrases": [
+      "in-batch negative"
+    ],
+    "evidence_pages": [
+      3,
+      4,
+      5,
+      6,
+      12
+    ],
+    "answerable": true,
+    "verified": true,
+    "verified_by": "Key facts and evidence phrase confirmed in the PDF text by string match (automated). Human review of wording/answers recommended."
+  },
+  {
+    "id": "u01",
+    "paper": "",
+    "question": "What was the carbon footprint of training BERT?",
+    "reference_answer": "Not answerable from the uploaded papers (system should abstain).",
+    "answer_keywords": [],
+    "evidence_phrases": [],
+    "evidence_pages": [],
+    "answerable": false,
+    "verified": true,
+    "verified_by": "Absence of the answer in the four PDFs checked by keyword search. Human review recommended."
+  },
+  {
+    "id": "u02",
+    "paper": "",
+    "question": "What was the total energy consumption of training the Transformer?",
+    "reference_answer": "Not answerable from the uploaded papers (system should abstain).",
+    "answer_keywords": [],
+    "evidence_phrases": [],
+    "evidence_pages": [],
+    "answerable": false,
+    "verified": true,
+    "verified_by": "Absence of the answer in the four PDFs checked by keyword search. Human review recommended."
+  },
+  {
+    "id": "u03",
+    "paper": "",
+    "question": "What was the monetary cost of training the RAG models?",
+    "reference_answer": "Not answerable from the uploaded papers (system should abstain).",
+    "answer_keywords": [],
+    "evidence_phrases": [],
+    "evidence_pages": [],
+    "answerable": false,
+    "verified": true,
+    "verified_by": "Absence of the answer in the four PDFs checked by keyword search. Human review recommended."
+  },
+  {
+    "id": "u04",
+    "paper": "",
+    "question": "How many human annotators judged the answers produced by DPR?",
+    "reference_answer": "Not answerable from the uploaded papers (system should abstain).",
+    "answer_keywords": [],
+    "evidence_phrases": [],
+    "evidence_pages": [],
+    "answerable": false,
+    "verified": true,
+    "verified_by": "Absence of the answer in the four PDFs checked by keyword search. Human review recommended."
+  },
+  {
+    "id": "u05",
+    "paper": "",
+    "question": "What is the best pizza recipe in Naples?",
+    "reference_answer": "Not answerable from the uploaded papers (system should abstain).",
+    "answer_keywords": [],
+    "evidence_phrases": [],
+    "evidence_pages": [],
+    "answerable": false,
+    "verified": true,
+    "verified_by": "Absence of the answer in the four PDFs checked by keyword search. Human review recommended."
+  }
+]
